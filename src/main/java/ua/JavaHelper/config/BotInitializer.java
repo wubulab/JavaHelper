@@ -19,14 +19,15 @@ public class BotInitializer {
 
     @EventListener({ContextRefreshedEvent.class})
     public void init() throws TelegramApiException {
+        log.info("=== Ініціалізація Telegram бота ===");
         TelegramBotsApi telegramBotsApi = new TelegramBotsApi(DefaultBotSession.class);
         try {
             telegramBotsApi.registerBot(bot);
+            log.info("Telegram бот успішно зареєстрований та запущений!");
         } catch (TelegramApiException e) {
-            log.error("Сталася помилка: {}", e.getMessage());
+            log.error("Помилка реєстрації бота: {}", e.getMessage(), e);
+        }
     }
-
-}
 
 }
 
